@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Driver demo dashboard for manually updating a school bus journey.">
+    <meta name="description" content="Driver dashboard for updating a school bus journey in real time.">
     <title>Driver Dashboard | School Bus Tracking System</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/driver.js" defer></script>
 </head>
 <body class="parent-dashboard driver-dashboard">
     <div class="dashboard-shell">
@@ -33,9 +32,9 @@
             <div class="sidebar-bottom">
                 <div class="sidebar-demo-note">
                     <span class="demo-note-dot"></span>
-                    <div><strong>Manual demo mode</strong><span>No live GPS is used</span></div>
+                    <div><strong>Live Database</strong><span>Connected to Supabase</span></div>
                 </div>
-                <a class="sidebar-link logout-link" href="login.html"><span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout</a>
+                <a class="sidebar-link logout-link" id="logout-btn" href="login.html"><span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout</a>
             </div>
         </aside>
 
@@ -47,24 +46,24 @@
                     </button>
                     <div>
                         <p class="dashboard-greeting">DRIVER ACCOUNT</p>
-                        <h1>Welcome, Ramesh Kumar</h1>
+                        <h1 id="driver-welcome-name">Welcome, Driver</h1>
                     </div>
                 </div>
-                <span class="account-chip"><span class="account-avatar">RK</span> Ramesh Kumar</span>
+                <span class="account-chip"><span class="account-avatar" id="driver-avatar">DR</span> <span id="driver-chip-name">Driver</span></span>
             </header>
 
             <div class="dashboard-content">
                 <div class="dashboard-intro-row">
                     <div>
                         <h2>Your journey dashboard</h2>
-                        <p>Check your assigned route and manually share trip updates.</p>
+                        <p>Check your assigned route and share live stop and trip updates with parents.</p>
                     </div>
-                    <span class="sample-badge"><span></span> DEMO VIEW</span>
+                    <span class="sample-badge"><span></span> LIVE VIEW</span>
                 </div>
 
                 <div class="manual-update-note">
                     <span class="manual-note-icon" aria-hidden="true">i</span>
-                    <p><strong>Manual updates only.</strong> The stop and trip status are entered by the driver. This demonstration does not send or receive live GPS data.</p>
+                    <p><strong>Driver stop updates.</strong> Select your current stop and trip status below to broadcast real-time updates to parents and school admins.</p>
                 </div>
 
                 <section class="driver-section dashboard-section" id="assigned-route">
@@ -77,15 +76,15 @@
                     <div class="driver-info-grid">
                         <article class="dashboard-card driver-info-card">
                             <span class="driver-info-icon driver-icon-blue" aria-hidden="true">D</span>
-                            <div><span>DRIVER</span><strong>Ramesh Kumar</strong><small>+91 90000 12345</small></div>
+                            <div><span>DRIVER</span><strong id="driver-info-name">Loading...</strong><small id="driver-info-phone">--</small></div>
                         </article>
                         <article class="dashboard-card driver-info-card">
                             <span class="driver-info-icon driver-icon-yellow" aria-hidden="true">B</span>
-                            <div><span>ASSIGNED BUS</span><strong>School Bus 12</strong><small>Bus number: SB-12</small></div>
+                            <div><span>ASSIGNED BUS</span><strong id="driver-bus-title">Loading...</strong><small id="driver-bus-number">Bus number: --</small></div>
                         </article>
                         <article class="dashboard-card driver-info-card">
                             <span class="driver-info-icon driver-icon-green" aria-hidden="true">R</span>
-                            <div><span>ASSIGNED ROUTE</span><strong>Green Park Route</strong><small>5 scheduled stops</small></div>
+                            <div><span>ASSIGNED ROUTE</span><strong id="driver-route-title">Loading...</strong><small id="driver-route-stops-count">5 scheduled stops</small></div>
                         </article>
                     </div>
                 </section>
@@ -96,26 +95,26 @@
                             <span class="section-kicker">MORNING JOURNEY</span>
                             <h2>Trip Status</h2>
                         </div>
-                        <span class="driver-last-updated" id="last-updated">No manual updates yet</span>
+                        <span class="driver-last-updated" id="last-updated">No updates yet</span>
                     </div>
 
                     <div class="driver-trip-grid">
                         <article class="dashboard-card driver-status-card">
                             <div class="driver-status-heading">
-                                <span class="status-icon driver-status-icon" aria-hidden="true">12</span>
+                                <span class="status-icon driver-status-icon" id="status-bus-badge" aria-hidden="true">--</span>
                                 <span class="driver-status-pill status-not-started" id="trip-status">Not Started</span>
                             </div>
                             <span class="status-label">CURRENT STOP</span>
                             <h3 id="current-stop">No stop reported yet</h3>
                             <p class="driver-status-message" id="status-message">Start the trip when you are ready to leave.</p>
-                            <div class="driver-status-reminder">Status and stop details are demonstration updates.</div>
+                            <div class="driver-status-reminder">Updates sync immediately to the parent dashboard.</div>
                         </article>
 
                         <section class="dashboard-card driver-controls-card" aria-labelledby="controls-title">
                             <div class="driver-controls-heading">
                                 <span class="section-kicker">JOURNEY CONTROLS</span>
                                 <h3 id="controls-title">Update your trip</h3>
-                                <p>Start the trip, then choose a stop and status to share a manual update.</p>
+                                <p>Start the trip, then choose a stop and status to share an update.</p>
                             </div>
 
                             <div class="driver-control-fields">
@@ -133,8 +132,9 @@
                                 <div class="form-group">
                                     <label for="status-select">Trip status</label>
                                     <select id="status-select" disabled>
-                                        <option value="On Route">On Route</option>
-                                        <option value="Approaching Stop">Approaching Stop</option>
+                                        <option value="on_route">On Route</option>
+                                        <option value="approaching_stop">Approaching Stop</option>
+                                        <option value="delayed">Delayed</option>
                                     </select>
                                 </div>
                             </div>
@@ -152,15 +152,15 @@
                 <section class="driver-section dashboard-section" id="trip-updates">
                     <div class="dashboard-section-heading">
                         <div>
-                            <span class="section-kicker">MANUAL ACTIVITY</span>
+                            <span class="section-kicker">TRIP ACTIVITY</span>
                             <h2>Trip Updates</h2>
                         </div>
                     </div>
                     <div class="driver-updates-grid">
                         <article class="dashboard-card driver-route-card">
                             <div class="driver-route-heading">
-                                <div><h3>Green Park Route</h3><p>Follow the assigned stops in order.</p></div>
-                                <span class="route-label">SB-12</span>
+                                <div><h3 id="route-card-title">Assigned Route</h3><p>Follow the assigned stops in order.</p></div>
+                                <span class="route-label" id="route-card-bus-number">--</span>
                             </div>
                             <ol class="driver-stop-list" id="stop-list">
                                 <li data-stop="Green Park Gate"><span class="driver-stop-marker"></span><strong>Green Park Gate</strong></li>
@@ -169,7 +169,7 @@
                                 <li data-stop="Maple Apartments"><span class="driver-stop-marker"></span><strong>Maple Apartments</strong></li>
                                 <li data-stop="Riverside School"><span class="driver-stop-marker"></span><strong>Riverside School</strong></li>
                             </ol>
-                            <p class="driver-route-note">Selecting a stop records a manual update only; it does not represent a live bus position.</p>
+                            <p class="driver-route-note">Updating a stop logs the status in Supabase for parents and admins.</p>
                         </article>
 
                         <article class="dashboard-card driver-activity-card">
@@ -184,9 +184,14 @@
                     </div>
                 </section>
 
-                <footer class="dashboard-footer">School Bus Tracking System <span>&middot;</span> Driver controls are for demonstration only</footer>
+                <footer class="dashboard-footer">School Bus Tracking System <span>&middot;</span> Powered by Supabase</footer>
             </div>
         </main>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/driver.js"></script>
 </body>
 </html>

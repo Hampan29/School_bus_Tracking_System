@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Parent demo dashboard with sample school bus and route updates.">
+    <meta name="description" content="Parent dashboard for live school bus and route updates.">
     <title>Parent Dashboard | School Bus Tracking System</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/parent.js" defer></script>
 </head>
 <body class="parent-dashboard">
     <div class="dashboard-shell">
@@ -38,16 +37,16 @@
                 </a>
                 <a class="sidebar-link" href="#notifications">
                     <span class="sidebar-icon" aria-hidden="true">N</span> Notifications
-                    <span class="notification-count">2</span>
+                    <span class="notification-count" id="notification-count">0</span>
                 </a>
             </nav>
 
             <div class="sidebar-bottom">
                 <div class="sidebar-demo-note">
                     <span class="demo-note-dot"></span>
-                    <div><strong>Demo information</strong><span>Sample data only</span></div>
+                    <div><strong>Live Database</strong><span>Connected to Supabase</span></div>
                 </div>
-                <a class="sidebar-link logout-link" href="login.html">
+                <a class="sidebar-link logout-link" id="logout-btn" href="login.html">
                     <span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout
                 </a>
             </div>
@@ -61,24 +60,24 @@
                     </button>
                     <div>
                         <p class="dashboard-greeting">PARENT ACCOUNT</p>
-                        <h1>Welcome, Meera Sharma</h1>
+                        <h1 id="parent-welcome-name">Welcome, Parent</h1>
                     </div>
                 </div>
-                <span class="account-chip"><span class="account-avatar">MS</span> Meera Sharma</span>
+                <span class="account-chip"><span class="account-avatar" id="parent-avatar">PA</span> <span id="parent-chip-name">Parent</span></span>
             </header>
 
             <div class="dashboard-content">
                 <div class="dashboard-intro-row">
                     <div>
                         <h2>Your child’s journey</h2>
-                        <p>Here is the latest sample information for today’s school commute.</p>
+                        <p>Live bus stop progress and transportation updates for today’s commute.</p>
                     </div>
-                    <span class="sample-badge"><span></span> DEMO VIEW</span>
+                    <span class="sample-badge"><span></span> LIVE VIEW</span>
                 </div>
 
                 <div class="manual-update-note">
                     <span class="manual-note-icon" aria-hidden="true">i</span>
-                    <p><strong>Sample updates only.</strong> The stop shown here was entered manually by the driver. This page does not use live GPS tracking.</p>
+                    <p><strong>Real-time trip updates.</strong> Stop progress and status alerts sync automatically as the driver updates the journey.</p>
                 </div>
 
                 <section class="dashboard-section" id="my-child">
@@ -90,24 +89,24 @@
                     </div>
                     <article class="dashboard-card student-card">
                         <div class="student-profile">
-                            <div class="student-avatar" aria-hidden="true">RS</div>
+                            <div class="student-avatar" id="student-avatar" aria-hidden="true">ST</div>
                             <div>
                                 <span class="student-label">STUDENT</span>
-                                <h3>Riya Sharma</h3>
-                                <span class="student-id">Student ID: STU-1042</span>
+                                <h3 id="student-name">Loading...</h3>
+                                <span class="student-id" id="student-id">Student ID: --</span>
                             </div>
                         </div>
                         <div class="student-detail">
-                            <span>CLASS & SECTION</span>
-                            <strong>4 - B</strong>
+                            <span>CLASS &amp; SECTION</span>
+                            <strong id="student-class">--</strong>
                         </div>
                         <div class="student-detail">
                             <span>ASSIGNED BUS</span>
-                            <strong>Bus 12</strong>
+                            <strong id="student-bus">--</strong>
                         </div>
                         <div class="student-detail">
                             <span>PICKUP STOP</span>
-                            <strong>Maple Apartments</strong>
+                            <strong id="student-pickup">--</strong>
                         </div>
                     </article>
                 </section>
@@ -118,24 +117,24 @@
                             <span class="section-kicker">YOUR ASSIGNED VEHICLE</span>
                             <h2>Bus Details</h2>
                         </div>
-                        <span class="bus-number-badge">SB-12</span>
+                        <span class="bus-number-badge" id="bus-badge-number">--</span>
                     </div>
                     <article class="dashboard-card bus-details-card">
                         <div class="bus-detail-item">
                             <span>BUS NUMBER</span>
-                            <strong>School Bus 12</strong>
+                            <strong id="bus-number-display">--</strong>
                         </div>
                         <div class="bus-detail-item">
                             <span>DRIVER</span>
-                            <strong>Ramesh Kumar</strong>
+                            <strong id="bus-driver-name">--</strong>
                         </div>
                         <div class="bus-detail-item">
                             <span>ROUTE</span>
-                            <strong>Green Park Route</strong>
+                            <strong id="bus-route-name">--</strong>
                         </div>
                         <div class="bus-detail-item">
                             <span>DRIVER PHONE</span>
-                            <strong>+91 90000 12345</strong>
+                            <strong id="bus-driver-phone">--</strong>
                         </div>
                     </article>
                 </section>
@@ -146,59 +145,59 @@
                             <span class="section-kicker">MORNING JOURNEY</span>
                             <h2>Bus Tracking</h2>
                         </div>
-                        <span class="last-updated">Last updated: 8:12 AM</span>
+                        <span class="last-updated" id="last-updated">Waiting for update...</span>
                     </div>
 
                     <div class="tracking-grid">
                         <article class="dashboard-card status-card">
                             <div class="status-card-top">
-                                <span class="status-icon" aria-hidden="true">12</span>
-                                <span class="status-pill"><span></span> On Route</span>
+                                <span class="status-icon" id="status-bus-icon" aria-hidden="true">--</span>
+                                <span class="status-pill" id="bus-status-pill"><span></span> Idle</span>
                             </div>
                             <span class="status-label">CURRENT STOP</span>
-                            <h3>Pine Avenue</h3>
+                            <h3 id="current-stop-display">Not started yet</h3>
                             <div class="status-divider"></div>
                             <div class="arrival-details">
                                 <div>
-                                    <span>ESTIMATED ARRIVAL</span>
-                                    <strong>8:25 <small>AM</small></strong>
+                                    <span>PICKUP STOP</span>
+                                    <strong id="target-pickup-stop">--</strong>
                                 </div>
                                 <span class="arrival-icon" aria-hidden="true">&#8594;</span>
                             </div>
-                            <p class="status-footnote">Sample estimate based on a manual update.</p>
+                            <p class="status-footnote" id="status-footnote">Updates automatically when the driver reports a stop.</p>
                         </article>
 
                         <article class="dashboard-card route-card">
                             <div class="route-heading">
                                 <div>
-                                    <h3>Green Park Route</h3>
-                                    <p>5 stops &middot; School arrival around 8:40 AM</p>
+                                    <h3 id="route-card-title">Assigned Route</h3>
+                                    <p id="route-card-subtitle">5 scheduled stops</p>
                                 </div>
                                 <span class="route-label">TODAY</span>
                             </div>
-                            <ol class="route-timeline">
-                                <li class="route-stop is-complete">
+                            <ol class="route-timeline" id="route-timeline">
+                                <li class="route-stop" data-stop="Green Park Gate">
                                     <span class="route-marker"></span>
-                                    <div><strong>Green Park Gate</strong><small>7:40 AM &middot; Completed</small></div>
+                                    <div><strong>Green Park Gate</strong><small>Scheduled stop</small></div>
                                 </li>
-                                <li class="route-stop is-complete">
+                                <li class="route-stop" data-stop="City Library">
                                     <span class="route-marker"></span>
-                                    <div><strong>City Library</strong><small>7:55 AM &middot; Completed</small></div>
+                                    <div><strong>City Library</strong><small>Scheduled stop</small></div>
                                 </li>
-                                <li class="route-stop is-current" aria-current="step">
+                                <li class="route-stop" data-stop="Pine Avenue">
                                     <span class="route-marker"></span>
-                                    <div><strong>Pine Avenue <span class="current-stop-tag">CURRENT</span></strong><small>Manually updated at 8:12 AM</small></div>
+                                    <div><strong>Pine Avenue</strong><small>Scheduled stop</small></div>
                                 </li>
-                                <li class="route-stop">
+                                <li class="route-stop" data-stop="Maple Apartments">
                                     <span class="route-marker"></span>
-                                    <div><strong>Maple Apartments</strong><small>Upcoming stop</small></div>
+                                    <div><strong>Maple Apartments</strong><small>Scheduled stop</small></div>
                                 </li>
-                                <li class="route-stop">
+                                <li class="route-stop" data-stop="Riverside School">
                                     <span class="route-marker"></span>
                                     <div><strong>Riverside School</strong><small>Final destination</small></div>
                                 </li>
                             </ol>
-                            <p class="route-note"><span aria-hidden="true">i</span> This route shows the last stop manually reported by the driver, not a live location.</p>
+                            <p class="route-note"><span aria-hidden="true">i</span> Stop markers update in real time as the driver progresses along the route.</p>
                         </article>
                     </div>
                 </section>
@@ -209,37 +208,27 @@
                             <span class="section-kicker">TRANSPORT UPDATES</span>
                             <h2>Notifications</h2>
                         </div>
-                        <span class="notifications-caption">Sample activity</span>
+                        <span class="notifications-caption">Live trip feed</span>
                     </div>
-                    <div class="dashboard-card notification-list">
-                        <article class="notification-item">
-                            <span class="notification-icon notification-blue" aria-hidden="true">&#10148;</span>
-                            <div><h3>Bus started</h3><p>Bus 12 began its morning journey.</p></div>
-                            <time>7:35 AM</time>
-                        </article>
-                        <article class="notification-item">
-                            <span class="notification-icon notification-green" aria-hidden="true">&#10003;</span>
-                            <div><h3>Bus passed a stop</h3><p>City Library stop was marked complete.</p></div>
-                            <time>7:55 AM</time>
-                        </article>
-                        <article class="notification-item">
-                            <span class="notification-icon notification-yellow" aria-hidden="true">!</span>
-                            <div><h3>Bus delayed</h3><p>A small traffic delay was reported near Pine Avenue.</p></div>
-                            <time>8:05 AM</time>
-                        </article>
-                        <article class="notification-item">
-                            <span class="notification-icon notification-gray" aria-hidden="true">&#10003;</span>
-                            <div><h3>Journey completed</h3><p>Yesterday’s afternoon trip was marked complete.</p></div>
-                            <time>Yesterday</time>
+                    <div class="dashboard-card notification-list" id="notification-list">
+                        <article class="notification-item" id="empty-notifications">
+                            <span class="notification-icon notification-gray" aria-hidden="true">i</span>
+                            <div><h3>No updates yet</h3><p>Driver alerts and stop updates will appear here automatically.</p></div>
+                            <time>--</time>
                         </article>
                     </div>
                 </section>
 
                 <footer class="dashboard-footer">
-                    School Bus Tracking System <span>&middot;</span> Student project demo
+                    School Bus Tracking System <span>&middot;</span> Powered by Supabase
                 </footer>
             </div>
         </main>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/parent.js"></script>
 </body>
 </html>
