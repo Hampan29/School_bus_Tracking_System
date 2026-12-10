@@ -27,5 +27,6 @@ loginForm.addEventListener("submit", function (event) {
     }
 
     // This is a demo redirect only. The form does not check real credentials.
+    localStorage.setItem("demoUserName", usernameInput.value.trim());
     window.location.href = dashboardPage;
 });

@@ -56,18 +56,18 @@
                 <div class="login-form-heading">
                     <span class="eyebrow">YOUR SCHOOL TRANSPORT</span>
                     <h2>Sign in to continue</h2>
-                    <p>Enter your registered email, password, and role.</p>
+                    <p>Enter your name and choose the dashboard role for this demo.</p>
                 </div>
 
                 <form id="login-form">
                     <div class="form-group">
-                        <label for="username">Email</label>
+                        <label for="username">Your name</label>
                         <input
-                            type="email"
+                            type="text"
                             id="username"
                             name="username"
-                            placeholder="e.g. parent@school.com"
-                            autocomplete="email"
+                            placeholder="e.g. Meera Sharma"
+                            autocomplete="name"
                             required
                         >
                     </div>
@@ -78,7 +78,7 @@
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="Enter your password"
+                            placeholder="Any demo password"
                             autocomplete="current-password"
                             required
                         >
@@ -97,6 +97,7 @@
                     <button class="button button-primary login-submit" type="submit">Login <span aria-hidden="true">&rarr;</span></button>
                     <p class="login-message" id="login-message" role="status" aria-live="polite"></p>
                 </form>
+                <p class="demo-warning"><strong>Demo only:</strong> Any non-empty name and password are accepted. This page does not authenticate users with Supabase.</p>
             </div>
         </section>
     </main>
