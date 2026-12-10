@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demo sign in for the School Bus Tracking System project.">
+    <title>Login | School Bus Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/login.js" defer></script>
+</head>
+<body class="login-page">
+    <header class="login-header">
+        <div class="container login-header-content">
+            <a class="brand" href="index.html" aria-label="School Bus Tracking home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 8.5A3.5 3.5 0 0 1 8.5 5h15A3.5 3.5 0 0 1 27 8.5v13a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 21.5v-13Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M5.5 11h21M9 16h2m10 0h2M9 24v2m14-2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm14 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="brand-name">School Bus <span>Tracking</span></span>
+            </a>
+            <a class="login-home-link" href="index.html"><span aria-hidden="true">&larr;</span> Back to Home</a>
+        </div>
+    </header>
+
+    <main class="login-main">
+        <section class="login-card" aria-label="Demo login">
+            <div class="login-intro">
+                <span class="login-kicker">SCHOOL TRANSPORT, MADE SIMPLE</span>
+                <h1>Welcome back.</h1>
+                <p>Sign in to see the transportation view for your role.</p>
+
+                <div class="login-illustration" aria-hidden="true">
+                    <span class="login-cloud cloud-left"></span>
+                    <span class="login-cloud cloud-right"></span>
+                    <span class="login-sun"></span>
+                    <span class="login-hill"></span>
+                    <span class="login-road"></span>
+                    <span class="login-bus">
+                        <span class="login-bus-top">SCHOOL BUS</span>
+                        <span class="login-bus-window"></span>
+                        <span class="login-bus-window"></span>
+                        <span class="login-bus-window"></span>
+                        <span class="login-bus-wheel wheel-one"></span>
+                        <span class="login-bus-wheel wheel-two"></span>
+                    </span>
+                </div>
+                <div class="login-intro-note">
+                    <span aria-hidden="true">&#10003;</span>
+                    Demo views for parents, school admins and drivers
+                </div>
+            </div>
+
+            <div class="login-form-panel">
+                <div class="login-form-heading">
+                    <span class="eyebrow">YOUR SCHOOL TRANSPORT</span>
+                    <h2>Sign in to continue</h2>
+                    <p>Enter any demo details and choose your role.</p>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Email or username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="e.g. parent@example.com"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter any demo password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">I am a</label>
+                        <select id="role" name="role" required>
+                            <option value="" selected disabled>Choose your role</option>
+                            <option value="parent">Parent</option>
+                            <option value="admin">Admin</option>
+                            <option value="driver">Driver</option>
+                        </select>
+                    </div>
+
+                    <button class="button button-primary login-submit" type="submit">Login <span aria-hidden="true">&rarr;</span></button>
+                    <p class="login-message" id="login-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="demo-warning">
+                    <strong>Demo only:</strong> This page accepts any non-empty details.
+                    It does not securely authenticate users.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

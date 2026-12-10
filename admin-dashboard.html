@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="School administrator demo dashboard for sample buses, drivers, students and routes.">
+    <title>Admin Dashboard | School Bus Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/admin.js" defer></script>
+</head>
+<body class="parent-dashboard admin-dashboard">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" id="admin-sidebar">
+            <a class="brand dashboard-brand" href="index.html" aria-label="School Bus Tracking home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 8.5A3.5 3.5 0 0 1 8.5 5h15A3.5 3.5 0 0 1 27 8.5v13a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 21.5v-13Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M5.5 11h21M9 16h2m10 0h2M9 24v2m14-2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm14 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="brand-name">School Bus <span>Tracking</span></span>
+            </a>
+
+            <p class="sidebar-label">ADMIN MENU</p>
+            <nav class="admin-nav" aria-label="Admin dashboard navigation">
+                <a class="sidebar-link is-active" href="#dashboard" aria-current="page"><span class="sidebar-icon" aria-hidden="true">D</span> Dashboard</a>
+                <a class="sidebar-link" href="#buses"><span class="sidebar-icon" aria-hidden="true">B</span> Manage Buses</a>
+                <a class="sidebar-link" href="#drivers"><span class="sidebar-icon" aria-hidden="true">R</span> Manage Drivers</a>
+                <a class="sidebar-link" href="#students"><span class="sidebar-icon" aria-hidden="true">S</span> Manage Students</a>
+                <a class="sidebar-link" href="#routes"><span class="sidebar-icon" aria-hidden="true">T</span> Manage Routes</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-demo-note">
+                    <span class="demo-note-dot"></span>
+                    <div><strong>Demo information</strong><span>Changes reset on refresh</span></div>
+                </div>
+                <a class="sidebar-link logout-link" href="login.html"><span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="dashboard">
+            <header class="dashboard-topbar">
+                <div class="dashboard-title-group">
+                    <button class="sidebar-toggle" type="button" aria-label="Open dashboard menu" aria-expanded="false" aria-controls="admin-sidebar">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div>
+                        <p class="dashboard-greeting">SCHOOL ADMIN</p>
+                        <h1>Welcome, Admin</h1>
+                    </div>
+                </div>
+                <span class="account-chip"><span class="account-avatar">AD</span> School Admin</span>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="dashboard-intro-row">
+                    <div>
+                        <h2>School transport overview</h2>
+                        <p>Manage your sample transport information in one place.</p>
+                    </div>
+                    <span class="sample-badge"><span></span> DEMO VIEW</span>
+                </div>
+
+                <section class="admin-stat-grid" aria-label="Transport statistics">
+                    <article class="admin-stat-card">
+                        <span class="admin-stat-icon stat-blue" aria-hidden="true">B</span>
+                        <div><span>TOTAL BUSES</span><strong id="bus-count">0</strong></div>
+                        <small>In the school fleet</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <span class="admin-stat-icon stat-green" aria-hidden="true">D</span>
+                        <div><span>TOTAL DRIVERS</span><strong id="driver-count">0</strong></div>
+                        <small>Assigned to routes</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <span class="admin-stat-icon stat-purple" aria-hidden="true">S</span>
+                        <div><span>TOTAL STUDENTS</span><strong id="student-count">0</strong></div>
+                        <small>With bus assignments</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <span class="admin-stat-icon stat-yellow" aria-hidden="true">R</span>
+                        <div><span>TOTAL ROUTES</span><strong id="route-count">0</strong></div>
+                        <small>Sample school routes</small>
+                    </article>
+                </section>
+
+                <section class="admin-section dashboard-section" id="buses">
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-kicker">FLEET INFORMATION</span>
+                            <h2>Manage Buses</h2>
+                        </div>
+                        <button class="button button-primary admin-add-button" type="button" id="show-bus-form">+ Add Bus</button>
+                    </div>
+
+                    <form class="dashboard-card admin-form-panel" id="bus-form" hidden>
+                        <div class="admin-form-heading">
+                            <div><h3 id="bus-form-title">Add a bus</h3><p>Enter the bus details below.</p></div>
+                            <button class="form-close-button" type="button" data-close-form="bus-form" aria-label="Close bus form">&times;</button>
+                        </div>
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="bus-number">Bus number</label>
+                                <input id="bus-number" name="bus-number" type="text" placeholder="e.g. SB-20" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bus-driver">Driver</label>
+                                <input id="bus-driver" name="bus-driver" type="text" placeholder="Driver name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bus-route">Route</label>
+                                <input id="bus-route" name="bus-route" type="text" placeholder="Route name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bus-status">Status</label>
+                                <select id="bus-status" name="bus-status" required>
+                                    <option value="Active">Active</option>
+                                    <option value="On Route">On Route</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="admin-form-message" id="bus-form-message" role="status" aria-live="polite"></p>
+                        <div class="admin-form-actions">
+                            <button class="button button-primary" type="submit" id="save-bus-button">Save Bus</button>
+                            <button class="button admin-cancel-button" type="button" data-close-form="bus-form">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div class="dashboard-card admin-table-card">
+                        <div class="table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr><th>BUS NUMBER</th><th>DRIVER</th><th>ROUTE</th><th>STATUS</th><th>ACTIONS</th></tr>
+                                </thead>
+                                <tbody id="bus-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section dashboard-section" id="drivers">
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-kicker">DRIVER DIRECTORY</span>
+                            <h2>Manage Drivers</h2>
+                        </div>
+                        <button class="button button-primary admin-add-button" type="button" id="show-driver-form">+ Add Driver</button>
+                    </div>
+
+                    <form class="dashboard-card admin-form-panel" id="driver-form" hidden>
+                        <div class="admin-form-heading">
+                            <div><h3>Add a driver</h3><p>Add a name, phone number and assigned bus.</p></div>
+                            <button class="form-close-button" type="button" data-close-form="driver-form" aria-label="Close driver form">&times;</button>
+                        </div>
+                        <div class="admin-form-grid">
+                            <div class="form-group"><label for="driver-name">Driver name</label><input id="driver-name" type="text" required></div>
+                            <div class="form-group"><label for="driver-phone">Phone number</label><input id="driver-phone" type="tel" placeholder="+91 90000 00000" required></div>
+                            <div class="form-group"><label for="driver-bus">Assigned bus</label><input id="driver-bus" type="text" placeholder="e.g. SB-12" required></div>
+                        </div>
+                        <p class="admin-form-message" id="driver-form-message" role="status" aria-live="polite"></p>
+                        <div class="admin-form-actions">
+                            <button class="button button-primary" type="submit">Save Driver</button>
+                            <button class="button admin-cancel-button" type="button" data-close-form="driver-form">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div class="dashboard-card admin-table-card">
+                        <div class="table-scroll">
+                            <table class="admin-table">
+                                <thead><tr><th>DRIVER NAME</th><th>PHONE NUMBER</th><th>ASSIGNED BUS</th></tr></thead>
+                                <tbody id="driver-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section dashboard-section" id="students">
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-kicker">STUDENT DIRECTORY</span>
+                            <h2>Manage Students</h2>
+                        </div>
+                        <button class="button button-primary admin-add-button" type="button" id="show-student-form">+ Add Student</button>
+                    </div>
+
+                    <form class="dashboard-card admin-form-panel" id="student-form" hidden>
+                        <div class="admin-form-heading">
+                            <div><h3>Add a student</h3><p>Enter the student, class, parent and bus details.</p></div>
+                            <button class="form-close-button" type="button" data-close-form="student-form" aria-label="Close student form">&times;</button>
+                        </div>
+                        <div class="admin-form-grid">
+                            <div class="form-group"><label for="student-name">Student name</label><input id="student-name" type="text" required></div>
+                            <div class="form-group"><label for="student-class">Class &amp; section</label><input id="student-class" type="text" placeholder="e.g. 4-B" required></div>
+                            <div class="form-group"><label for="student-parent">Parent</label><input id="student-parent" type="text" required></div>
+                            <div class="form-group"><label for="student-bus">Assigned bus</label><input id="student-bus" type="text" placeholder="e.g. SB-12" required></div>
+                        </div>
+                        <p class="admin-form-message" id="student-form-message" role="status" aria-live="polite"></p>
+                        <div class="admin-form-actions">
+                            <button class="button button-primary" type="submit">Save Student</button>
+                            <button class="button admin-cancel-button" type="button" data-close-form="student-form">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div class="dashboard-card admin-table-card">
+                        <div class="table-scroll">
+                            <table class="admin-table">
+                                <thead><tr><th>STUDENT NAME</th><th>CLASS</th><th>PARENT</th><th>ASSIGNED BUS</th></tr></thead>
+                                <tbody id="student-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section dashboard-section" id="routes">
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-kicker">SCHOOL JOURNEYS</span>
+                            <h2>Manage Routes</h2>
+                        </div>
+                    </div>
+                    <div class="dashboard-card admin-table-card">
+                        <div class="table-scroll">
+                            <table class="admin-table route-admin-table">
+                                <thead><tr><th>ROUTE NAME</th><th>BUS NUMBER</th><th>STOPS</th></tr></thead>
+                                <tbody id="route-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="dashboard-footer">School Bus Tracking System <span>&middot;</span> Sample data resets when the page is refreshed</footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

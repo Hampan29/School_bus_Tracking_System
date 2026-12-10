@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Driver demo dashboard for manually updating a school bus journey.">
+    <title>Driver Dashboard | School Bus Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/driver.js" defer></script>
+</head>
+<body class="parent-dashboard driver-dashboard">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" id="driver-sidebar">
+            <a class="brand dashboard-brand" href="index.html" aria-label="School Bus Tracking home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 8.5A3.5 3.5 0 0 1 8.5 5h15A3.5 3.5 0 0 1 27 8.5v13a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 21.5v-13Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M5.5 11h21M9 16h2m10 0h2M9 24v2m14-2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm14 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="brand-name">School Bus <span>Tracking</span></span>
+            </a>
+
+            <p class="sidebar-label">DRIVER MENU</p>
+            <nav class="driver-nav" aria-label="Driver dashboard navigation">
+                <a class="sidebar-link is-active" href="#dashboard" aria-current="page"><span class="sidebar-icon" aria-hidden="true">D</span> Dashboard</a>
+                <a class="sidebar-link" href="#assigned-route"><span class="sidebar-icon" aria-hidden="true">R</span> My Route</a>
+                <a class="sidebar-link" href="#journey-controls"><span class="sidebar-icon" aria-hidden="true">J</span> Journey Controls</a>
+                <a class="sidebar-link" href="#trip-updates"><span class="sidebar-icon" aria-hidden="true">U</span> Trip Updates</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-demo-note">
+                    <span class="demo-note-dot"></span>
+                    <div><strong>Manual demo mode</strong><span>No live GPS is used</span></div>
+                </div>
+                <a class="sidebar-link logout-link" href="login.html"><span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="dashboard">
+            <header class="dashboard-topbar">
+                <div class="dashboard-title-group">
+                    <button class="sidebar-toggle" type="button" aria-label="Open dashboard menu" aria-expanded="false" aria-controls="driver-sidebar">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div>
+                        <p class="dashboard-greeting">DRIVER ACCOUNT</p>
+                        <h1>Welcome, Ramesh Kumar</h1>
+                    </div>
+                </div>
+                <span class="account-chip"><span class="account-avatar">RK</span> Ramesh Kumar</span>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="dashboard-intro-row">
+                    <div>
+                        <h2>Your journey dashboard</h2>
+                        <p>Check your assigned route and manually share trip updates.</p>
+                    </div>
+                    <span class="sample-badge"><span></span> DEMO VIEW</span>
+                </div>
+
+                <div class="manual-update-note">
+                    <span class="manual-note-icon" aria-hidden="true">i</span>
+                    <p><strong>Manual updates only.</strong> The stop and trip status are entered by the driver. This demonstration does not send or receive live GPS data.</p>
+                </div>
+
+                <section class="driver-section dashboard-section" id="assigned-route">
+                    <div class="dashboard-section-heading">
+                        <div>
+                            <span class="section-kicker">YOUR ASSIGNMENT</span>
+                            <h2>Driver &amp; Route Information</h2>
+                        </div>
+                    </div>
+                    <div class="driver-info-grid">
+                        <article class="dashboard-card driver-info-card">
+                            <span class="driver-info-icon driver-icon-blue" aria-hidden="true">D</span>
+                            <div><span>DRIVER</span><strong>Ramesh Kumar</strong><small>+91 90000 12345</small></div>
+                        </article>
+                        <article class="dashboard-card driver-info-card">
+                            <span class="driver-info-icon driver-icon-yellow" aria-hidden="true">B</span>
+                            <div><span>ASSIGNED BUS</span><strong>School Bus 12</strong><small>Bus number: SB-12</small></div>
+                        </article>
+                        <article class="dashboard-card driver-info-card">
+                            <span class="driver-info-icon driver-icon-green" aria-hidden="true">R</span>
+                            <div><span>ASSIGNED ROUTE</span><strong>Green Park Route</strong><small>5 scheduled stops</small></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="driver-section dashboard-section" id="journey-controls">
+                    <div class="dashboard-section-heading">
+                        <div>
+                            <span class="section-kicker">MORNING JOURNEY</span>
+                            <h2>Trip Status</h2>
+                        </div>
+                        <span class="driver-last-updated" id="last-updated">No manual updates yet</span>
+                    </div>
+
+                    <div class="driver-trip-grid">
+                        <article class="dashboard-card driver-status-card">
+                            <div class="driver-status-heading">
+                                <span class="status-icon driver-status-icon" aria-hidden="true">12</span>
+                                <span class="driver-status-pill status-not-started" id="trip-status">Not Started</span>
+                            </div>
+                            <span class="status-label">CURRENT STOP</span>
+                            <h3 id="current-stop">No stop reported yet</h3>
+                            <p class="driver-status-message" id="status-message">Start the trip when you are ready to leave.</p>
+                            <div class="driver-status-reminder">Status and stop details are demonstration updates.</div>
+                        </article>
+
+                        <section class="dashboard-card driver-controls-card" aria-labelledby="controls-title">
+                            <div class="driver-controls-heading">
+                                <span class="section-kicker">JOURNEY CONTROLS</span>
+                                <h3 id="controls-title">Update your trip</h3>
+                                <p>Start the trip, then choose a stop and status to share a manual update.</p>
+                            </div>
+
+                            <div class="driver-control-fields">
+                                <div class="form-group">
+                                    <label for="stop-select">Current stop</label>
+                                    <select id="stop-select" disabled>
+                                        <option value="">Choose a stop</option>
+                                        <option value="Green Park Gate">Green Park Gate</option>
+                                        <option value="City Library">City Library</option>
+                                        <option value="Pine Avenue">Pine Avenue</option>
+                                        <option value="Maple Apartments">Maple Apartments</option>
+                                        <option value="Riverside School">Riverside School</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="status-select">Trip status</label>
+                                    <select id="status-select" disabled>
+                                        <option value="On Route">On Route</option>
+                                        <option value="Approaching Stop">Approaching Stop</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <p class="driver-control-message" id="control-message" role="status" aria-live="polite"></p>
+                            <div class="driver-control-buttons">
+                                <button class="button button-primary" type="button" id="start-trip">Start Trip</button>
+                                <button class="button driver-update-button" type="button" id="update-stop" disabled>Update Current Stop</button>
+                                <button class="button driver-end-button" type="button" id="end-trip" disabled>End Trip</button>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="driver-section dashboard-section" id="trip-updates">
+                    <div class="dashboard-section-heading">
+                        <div>
+                            <span class="section-kicker">MANUAL ACTIVITY</span>
+                            <h2>Trip Updates</h2>
+                        </div>
+                    </div>
+                    <div class="driver-updates-grid">
+                        <article class="dashboard-card driver-route-card">
+                            <div class="driver-route-heading">
+                                <div><h3>Green Park Route</h3><p>Follow the assigned stops in order.</p></div>
+                                <span class="route-label">SB-12</span>
+                            </div>
+                            <ol class="driver-stop-list" id="stop-list">
+                                <li data-stop="Green Park Gate"><span class="driver-stop-marker"></span><strong>Green Park Gate</strong></li>
+                                <li data-stop="City Library"><span class="driver-stop-marker"></span><strong>City Library</strong></li>
+                                <li data-stop="Pine Avenue"><span class="driver-stop-marker"></span><strong>Pine Avenue</strong></li>
+                                <li data-stop="Maple Apartments"><span class="driver-stop-marker"></span><strong>Maple Apartments</strong></li>
+                                <li data-stop="Riverside School"><span class="driver-stop-marker"></span><strong>Riverside School</strong></li>
+                            </ol>
+                            <p class="driver-route-note">Selecting a stop records a manual update only; it does not represent a live bus position.</p>
+                        </article>
+
+                        <article class="dashboard-card driver-activity-card">
+                            <div class="driver-activity-heading">
+                                <h3>Recent updates</h3>
+                                <span>THIS TRIP</span>
+                            </div>
+                            <ol class="driver-activity-list" id="activity-list">
+                                <li class="activity-empty" id="empty-activity">Trip updates will appear here after you start.</li>
+                            </ol>
+                        </article>
+                    </div>
+                </section>
+
+                <footer class="dashboard-footer">School Bus Tracking System <span>&middot;</span> Driver controls are for demonstration only</footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
