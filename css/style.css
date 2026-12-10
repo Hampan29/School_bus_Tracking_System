@@ -1717,6 +1717,20 @@ button {
     padding: 31px 40px 22px;
 }
 
+.backend-error {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+    color: #8b3030;
+    background: #fff2f2;
+    font-size: 12px;
+}
+
+.backend-error[hidden] {
+    display: none;
+}
+
 .dashboard-intro-row,
 .dashboard-section-heading {
     display: flex;
@@ -2913,6 +2927,11 @@ button {
 .status-completed {
     color: #258257;
     background: #e7f6ee;
+}
+
+.status-delayed {
+    color: #9a6d1c;
+    background: #fff4dc;
 }
 
 .driver-status-card > h3 {

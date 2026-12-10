@@ -7,7 +7,7 @@
     <title>Admin Dashboard | School Bus Tracking System</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="parent-dashboard admin-dashboard">
+<body class="parent-dashboard admin-dashboard" data-required-role="admin">
     <div class="dashboard-shell">
         <aside class="dashboard-sidebar" id="admin-sidebar">
             <a class="brand dashboard-brand" href="index.html" aria-label="School Bus Tracking home">
@@ -33,7 +33,7 @@
             <div class="sidebar-bottom">
                 <div class="sidebar-demo-note">
                     <span class="demo-note-dot"></span>
-                    <div><strong>Live Database</strong><span>Connected to Supabase</span></div>
+                    <div><strong>Protected dashboard</strong><span>Sign in with an admin account</span></div>
                 </div>
                 <a class="sidebar-link logout-link" id="logout-btn" href="login.html"><span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout</a>
             </div>
@@ -54,12 +54,13 @@
             </header>
 
             <div class="dashboard-content">
+                <div class="backend-error" id="dashboard-error" role="alert" hidden></div>
                 <div class="dashboard-intro-row">
                     <div>
                         <h2>School transport overview</h2>
                         <p>Manage your school fleet, drivers, students, and routes in one place.</p>
                     </div>
-                    <span class="sample-badge"><span></span> LIVE VIEW</span>
+                    <span class="sample-badge"><span></span> DATABASE VIEW</span>
                 </div>
 
                 <section class="admin-stat-grid" aria-label="Transport statistics">
@@ -96,7 +97,7 @@
 
                     <form class="dashboard-card admin-form-panel" id="bus-form" hidden>
                         <div class="admin-form-heading">
-                            <div><h3 id="bus-form-title">Add a bus</h3><p>Enter the bus details below.</p></div>
+                            <div><h3 id="bus-form-title">Add a bus</h3><p>Choose an existing route and optional driver profile.</p></div>
                             <button class="form-close-button" type="button" data-close-form="bus-form" aria-label="Close bus form">&times;</button>
                         </div>
                         <div class="admin-form-grid">
@@ -106,18 +107,23 @@
                             </div>
                             <div class="form-group">
                                 <label for="bus-driver">Driver</label>
-                                <input id="bus-driver" name="bus-driver" type="text" placeholder="Driver name or email" required>
+                                <select id="bus-driver" name="bus-driver">
+                                    <option value="">No driver assigned</option>
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label for="bus-route">Route</label>
-                                <input id="bus-route" name="bus-route" type="text" placeholder="Route name" required>
+                                <select id="bus-route" name="bus-route" required>
+                                    <option value="">Choose a route</option>
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label for="bus-status">Status</label>
                                 <select id="bus-status" name="bus-status" required>
-                                    <option value="idle">Active (Idle)</option>
+                                    <option value="not_started">Not Started</option>
                                     <option value="on_route">On Route</option>
-                                    <option value="delayed">Delayed / Maintenance</option>
+                                    <option value="delayed">Delayed</option>
+                                    <option value="completed">Completed</option>
                                 </select>
                             </div>
                         </div>
@@ -151,13 +157,13 @@
 
                     <form class="dashboard-card admin-form-panel" id="driver-form" hidden>
                         <div class="admin-form-heading">
-                            <div><h3>Add a driver</h3><p>Add a name, phone number and assigned bus.</p></div>
+                            <div><h3>Add a driver</h3><p>Choose a separate account created in Supabase Auth for this driver.</p></div>
                             <button class="form-close-button" type="button" data-close-form="driver-form" aria-label="Close driver form">&times;</button>
                         </div>
                         <div class="admin-form-grid">
-                            <div class="form-group"><label for="driver-name">Driver name</label><input id="driver-name" type="text" required></div>
-                            <div class="form-group"><label for="driver-phone">Phone number</label><input id="driver-phone" type="tel" placeholder="+91 90000 00000" required></div>
-                            <div class="form-group"><label for="driver-bus">Assigned bus</label><input id="driver-bus" type="text" placeholder="e.g. SB-12" required></div>
+                            <div class="form-group"><label for="driver-account">Existing account</label><select id="driver-account" required><option value="">Choose a parent profile</option></select></div>
+                            <div class="form-group"><label for="driver-phone">Phone number (optional)</label><input id="driver-phone" type="tel" placeholder="+91 90000 00000"></div>
+                            <div class="form-group"><label for="driver-bus">Assigned bus</label><select id="driver-bus" required><option value="">Choose a bus</option></select></div>
                         </div>
                         <p class="admin-form-message" id="driver-form-message" role="status" aria-live="polite"></p>
                         <div class="admin-form-actions">
@@ -187,14 +193,15 @@
 
                     <form class="dashboard-card admin-form-panel" id="student-form" hidden>
                         <div class="admin-form-heading">
-                            <div><h3>Add a student</h3><p>Enter the student, class, parent and bus details.</p></div>
+                            <div><h3>Add a student</h3><p>Choose an existing parent account, bus and optional pickup stop.</p></div>
                             <button class="form-close-button" type="button" data-close-form="student-form" aria-label="Close student form">&times;</button>
                         </div>
                         <div class="admin-form-grid">
                             <div class="form-group"><label for="student-name">Student name</label><input id="student-name" type="text" required></div>
                             <div class="form-group"><label for="student-class">Class &amp; section</label><input id="student-class" type="text" placeholder="e.g. 4-B" required></div>
-                            <div class="form-group"><label for="student-parent">Parent</label><input id="student-parent" type="text" placeholder="Parent name or email" required></div>
-                            <div class="form-group"><label for="student-bus">Assigned bus</label><input id="student-bus" type="text" placeholder="e.g. SB-12" required></div>
+                            <div class="form-group"><label for="student-parent">Parent account</label><select id="student-parent" required><option value="">Choose a parent</option></select></div>
+                            <div class="form-group"><label for="student-bus">Assigned bus</label><select id="student-bus" required><option value="">Choose a bus</option></select></div>
+                            <div class="form-group"><label for="student-pickup-stop">Pickup stop (optional)</label><select id="student-pickup-stop"><option value="">Choose a bus first</option></select></div>
                         </div>
                         <p class="admin-form-message" id="student-form-message" role="status" aria-live="polite"></p>
                         <div class="admin-form-actions">

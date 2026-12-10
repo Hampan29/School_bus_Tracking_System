@@ -1,4 +1,4 @@
-// These pages will show the dashboard for the selected demo role.
+// Send the login form to Supabase Auth and open the matching dashboard.
 const dashboardPages = {
     parent: "parent-dashboard.html",
     admin: "admin-dashboard.html",
@@ -6,27 +6,64 @@ const dashboardPages = {
 };
 
 const loginForm = document.querySelector("#login-form");
-const usernameInput = document.querySelector("#username");
+const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const roleSelect = document.querySelector("#role");
 const loginMessage = document.querySelector("#login-message");
+const loginSupabase = window.supabaseClient;
 
-loginForm.addEventListener("submit", function (event) {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+    loginMessage.textContent = "";
 
-    if (!usernameInput.value.trim() || !passwordInput.value.trim()) {
-        loginMessage.textContent = "Please enter an email or username and a password.";
+    if (!loginSupabase) {
+        loginMessage.textContent = "Supabase did not load. Check your internet connection and reload.";
         return;
     }
 
-    const dashboardPage = dashboardPages[roleSelect.value];
-
-    if (!dashboardPage) {
-        loginMessage.textContent = "Please choose a role to continue.";
+    if (!emailInput.value.trim() || !passwordInput.value) {
+        loginMessage.textContent = "Enter the email address and password for your Supabase account.";
         return;
     }
 
-    // This is a demo redirect only. The form does not check real credentials.
-    localStorage.setItem("demoUserName", usernameInput.value.trim());
-    window.location.href = dashboardPage;
+    if (!dashboardPages[roleSelect.value]) {
+        loginMessage.textContent = "Please choose your account role.";
+        return;
+    }
+
+    const { data: signInData, error: signInError } = await loginSupabase.auth.signInWithPassword({
+        email: emailInput.value.trim(),
+        password: passwordInput.value
+    });
+
+    if (signInError) {
+        loginMessage.textContent = "Sign-in failed: " + signInError.message;
+        return;
+    }
+
+    const { data: profile, error: profileError } = await loginSupabase
+        .from("profiles")
+        .select("id, full_name, role")
+        .eq("id", signInData.user.id)
+        .maybeSingle();
+
+    if (profileError) {
+        await loginSupabase.auth.signOut();
+        loginMessage.textContent = "Signed in, but the profile could not be loaded: " + profileError.message;
+        return;
+    }
+
+    if (!profile) {
+        await loginSupabase.auth.signOut();
+        loginMessage.textContent = "No profile was found for this account. Run supabase/setup.sql in Supabase.";
+        return;
+    }
+
+    if (profile.role !== roleSelect.value) {
+        await loginSupabase.auth.signOut();
+        loginMessage.textContent = "The selected role does not match your account profile. Choose " + profile.role + ".";
+        return;
+    }
+
+    window.location.href = dashboardPages[profile.role];
 });

@@ -1,23 +1,26 @@
 # School Bus Tracking System
 
-A beginner-friendly frontend demo for a college mini-project. It uses plain HTML, CSS and JavaScript with sample transportation information.
+A beginner-friendly school transportation project using HTML, CSS, JavaScript and Supabase. The dashboards read and save records in the existing Supabase tables; bus locations are manual stop updates, not GPS tracking.
 
-## Run the project
+## Set up Supabase
 
-1. Open this folder in Visual Studio Code.
-2. Open `index.html` in a browser, or use the VS Code Live Server extension and choose **Open with Live Server**.
-3. Use **Get Started** or **Login** to open the demo login page.
-4. Enter a display name and any non-empty demo password, choose a role, and select **Login**.
+1. Open the **SQL Editor** in your Supabase project.
+2. Run [`supabase/setup.sql`](supabase/setup.sql). It adds Row Level Security policies, creates profiles for existing Auth users, adds optional driver-phone and student-pickup-stop fields, and inserts sample routes and stops.
+3. In **Authentication > Users**, create a user for yourself. Add the user's `full_name` in user metadata so the dashboard shows their name. New profiles start with the `parent` role. Promote your account to `admin` by updating the example email in the final commented SQL statement in `supabase/setup.sql`, then running that statement.
+4. Create the parent accounts in Supabase Auth. Create a separate Auth account for each driver as well; sign in as admin, add a bus, use **Add Driver** to assign that account as a driver, then use **Add Student** to connect a parent, bus and pickup stop.
+5. Open `index.html` with VS Code Live Server, sign in with the Auth email/password, and choose the role assigned to that profile.
 
-The display name is saved in browser storage and shown on the selected dashboard. This is only a frontend demonstration; the login does not authenticate a real account.
+The setup script assumes the six tables from the project schema already exist. If you have other RLS policies with different names, review them first: PostgreSQL combines permissive policies with OR, so an older broad policy can grant more access than intended. Never put a Supabase service-role key in the browser.
 
-## Pages
+## Run and test
 
-- `index.html` — project home page and feature overview.
-- `login.html` — demo login with Parent, Admin and Driver roles.
-- `parent-dashboard.html` — sample student, bus, route and notification information.
-- `admin-dashboard.html` — sample bus, driver, student and route management.
-- `driver-dashboard.html` — manual trip status and stop update controls.
+- `index.html` — project overview.
+- `login.html` — Supabase Auth login with a matching Parent, Admin or Driver role.
+- `parent-dashboard.html` — reads the signed-in parent's linked student, bus, route and latest trip updates.
+- `admin-dashboard.html` — reads and manages buses and students, and assigns existing user profiles as drivers.
+- `driver-dashboard.html` — saves trip status and manually selected stops to Supabase.
+
+Dashboard pages require a signed-in Supabase account. If a table, profile, relationship or policy is missing, the page displays the Supabase error instead of showing invented sample records. Changes made in the admin and driver dashboards are stored in the database.
 
 ## Project folders
 
@@ -30,12 +33,9 @@ js/
   parent.js
   admin.js
   driver.js
+  supabaseClient.js
+supabase/
+  setup.sql
 ```
 
-## Demo limitations
-
-- All bus, student, driver and route details are sample data.
-- The Supabase client is configured, but authentication and database operations are not connected to the pages yet.
-- Admin changes and driver trip updates are kept only while the page is open; refreshing resets them.
-- Driver stop updates are manual demonstrations, not GPS tracking or live maps.
-- No backend, database or real authentication is included.
+The optional `profiles.phone` and `students.pickup_stop_id` columns are added by the setup script to support the existing dashboard fields. Driver accounts must first exist in Supabase Auth; the browser dashboard does not create Auth users.

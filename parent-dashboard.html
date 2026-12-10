@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Parent dashboard for live school bus and route updates.">
+    <meta name="description" content="Parent dashboard for saved school bus and route updates.">
     <title>Parent Dashboard | School Bus Tracking System</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="parent-dashboard">
+<body class="parent-dashboard" data-required-role="parent">
     <div class="dashboard-shell">
         <aside class="dashboard-sidebar" id="parent-sidebar">
             <a class="brand dashboard-brand" href="index.html" aria-label="School Bus Tracking home">
@@ -44,7 +44,7 @@
             <div class="sidebar-bottom">
                 <div class="sidebar-demo-note">
                     <span class="demo-note-dot"></span>
-                    <div><strong>Live Database</strong><span>Connected to Supabase</span></div>
+                    <div><strong>Protected dashboard</strong><span>Sign in with a parent account</span></div>
                 </div>
                 <a class="sidebar-link logout-link" id="logout-btn" href="login.html">
                     <span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout
@@ -67,17 +67,18 @@
             </header>
 
             <div class="dashboard-content">
+                <div class="backend-error" id="dashboard-error" role="alert" hidden></div>
                 <div class="dashboard-intro-row">
                     <div>
                         <h2>Your child’s journey</h2>
-                        <p>Live bus stop progress and transportation updates for today’s commute.</p>
+                        <p>The latest saved bus stop and transportation updates for today’s commute.</p>
                     </div>
-                    <span class="sample-badge"><span></span> LIVE VIEW</span>
+                    <span class="sample-badge"><span></span> LATEST DATA</span>
                 </div>
 
                 <div class="manual-update-note">
                     <span class="manual-note-icon" aria-hidden="true">i</span>
-                    <p><strong>Real-time trip updates.</strong> Stop progress and status alerts sync automatically as the driver updates the journey.</p>
+                    <p><strong>Manual trip updates.</strong> Location information is the last stop selected by the driver, not GPS tracking.</p>
                 </div>
 
                 <section class="dashboard-section" id="my-child">
@@ -152,7 +153,7 @@
                         <article class="dashboard-card status-card">
                             <div class="status-card-top">
                                 <span class="status-icon" id="status-bus-icon" aria-hidden="true">--</span>
-                                <span class="status-pill" id="bus-status-pill"><span></span> Idle</span>
+                                <span class="status-pill" id="bus-status-pill"><span></span><span id="bus-status-text">Idle</span></span>
                             </div>
                             <span class="status-label">CURRENT STOP</span>
                             <h3 id="current-stop-display">Not started yet</h3>
@@ -164,14 +165,14 @@
                                 </div>
                                 <span class="arrival-icon" aria-hidden="true">&#8594;</span>
                             </div>
-                            <p class="status-footnote" id="status-footnote">Updates automatically when the driver reports a stop.</p>
+                            <p class="status-footnote" id="status-footnote">The last manually reported stop appears here.</p>
                         </article>
 
                         <article class="dashboard-card route-card">
                             <div class="route-heading">
                                 <div>
                                     <h3 id="route-card-title">Assigned Route</h3>
-                                    <p id="route-card-subtitle">5 scheduled stops</p>
+                                    <p id="route-card-subtitle">Scheduled stops</p>
                                 </div>
                                 <span class="route-label">TODAY</span>
                             </div>
@@ -197,7 +198,7 @@
                                     <div><strong>Riverside School</strong><small>Final destination</small></div>
                                 </li>
                             </ol>
-                            <p class="route-note"><span aria-hidden="true">i</span> Stop markers update in real time as the driver progresses along the route.</p>
+                            <p class="route-note"><span aria-hidden="true">i</span> Stop markers show the latest stop saved by the driver.</p>
                         </article>
                     </div>
                 </section>
@@ -208,12 +209,12 @@
                             <span class="section-kicker">TRANSPORT UPDATES</span>
                             <h2>Notifications</h2>
                         </div>
-                        <span class="notifications-caption">Live trip feed</span>
+                        <span class="notifications-caption">Latest updates</span>
                     </div>
                     <div class="dashboard-card notification-list" id="notification-list">
                         <article class="notification-item" id="empty-notifications">
                             <span class="notification-icon notification-gray" aria-hidden="true">i</span>
-                            <div><h3>No updates yet</h3><p>Driver alerts and stop updates will appear here automatically.</p></div>
+                            <div><h3>No updates yet</h3><p>Driver alerts and stop updates will appear here after they are saved.</p></div>
                             <time>--</time>
                         </article>
                     </div>

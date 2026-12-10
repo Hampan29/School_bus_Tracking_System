@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Driver dashboard for updating a school bus journey in real time.">
+    <meta name="description" content="Driver dashboard for saving manual updates about a school bus journey.">
     <title>Driver Dashboard | School Bus Tracking System</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="parent-dashboard driver-dashboard">
+<body class="parent-dashboard driver-dashboard" data-required-role="driver">
     <div class="dashboard-shell">
         <aside class="dashboard-sidebar" id="driver-sidebar">
             <a class="brand dashboard-brand" href="index.html" aria-label="School Bus Tracking home">
@@ -32,7 +32,7 @@
             <div class="sidebar-bottom">
                 <div class="sidebar-demo-note">
                     <span class="demo-note-dot"></span>
-                    <div><strong>Live Database</strong><span>Connected to Supabase</span></div>
+                    <div><strong>Protected dashboard</strong><span>Sign in with a driver account</span></div>
                 </div>
                 <a class="sidebar-link logout-link" id="logout-btn" href="login.html"><span class="sidebar-icon" aria-hidden="true">&larr;</span> Logout</a>
             </div>
@@ -53,17 +53,18 @@
             </header>
 
             <div class="dashboard-content">
+                <div class="backend-error" id="dashboard-error" role="alert" hidden></div>
                 <div class="dashboard-intro-row">
                     <div>
                         <h2>Your journey dashboard</h2>
-                        <p>Check your assigned route and share live stop and trip updates with parents.</p>
+                        <p>Check your assigned route and share manual stop and trip updates with parents.</p>
                     </div>
-                    <span class="sample-badge"><span></span> LIVE VIEW</span>
+                    <span class="sample-badge"><span></span> MANUAL UPDATES</span>
                 </div>
 
                 <div class="manual-update-note">
                     <span class="manual-note-icon" aria-hidden="true">i</span>
-                    <p><strong>Driver stop updates.</strong> Select your current stop and trip status below to broadcast real-time updates to parents and school admins.</p>
+                    <p><strong>Driver stop updates.</strong> Select your current stop and trip status below to save updates for parents and school admins.</p>
                 </div>
 
                 <section class="driver-section dashboard-section" id="assigned-route">
@@ -107,7 +108,7 @@
                             <span class="status-label">CURRENT STOP</span>
                             <h3 id="current-stop">No stop reported yet</h3>
                             <p class="driver-status-message" id="status-message">Start the trip when you are ready to leave.</p>
-                            <div class="driver-status-reminder">Updates sync immediately to the parent dashboard.</div>
+                            <div class="driver-status-reminder">Updates are saved to Supabase. Parents see the latest update when they reload.</div>
                         </article>
 
                         <section class="dashboard-card driver-controls-card" aria-labelledby="controls-title">
@@ -133,7 +134,6 @@
                                     <label for="status-select">Trip status</label>
                                     <select id="status-select" disabled>
                                         <option value="on_route">On Route</option>
-                                        <option value="approaching_stop">Approaching Stop</option>
                                         <option value="delayed">Delayed</option>
                                     </select>
                                 </div>
